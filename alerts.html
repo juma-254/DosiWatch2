@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Alerts</title>
+    <link rel="stylesheet" href="alerts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item active"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Radiation Alerts</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Alert Filters -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Filter Alerts</div>
+                    </div>
+                    <div class="alert-filters">
+                        <div class="filter-group">
+                            <label for="alert-type">Alert Type:</label>
+                            <select id="alert-type">
+                                <option value="all">All Alerts</option>
+                                <option value="warning">Warnings</option>
+                                <option value="danger">Danger</option>
+                                <option value="info">Informational</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="date-range">Date Range:</label>
+                            <select id="date-range">
+                                <option value="today">Today</option>
+                                <option value="week" selected>This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="status">Status:</label>
+                            <select id="status">
+                                <option value="all">All Status</option>
+                                <option value="unread">Unread</option>
+                                <option value="read">Read</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+                        
+                        <button class="filter-btn">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Alert List -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Alerts</div>
+                        <div class="card-action">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-list">
+                        <div class="alert-item unread">
+                            <div class="alert-icon danger">
+                                <i class="fas fa-radiation"></i>
+                            </div>
+                            <div class="alert-details">
+                                <div class="alert-title">High Radiation Level Detected</div>
+                                <div class="alert-description">Gamma radiation levels exceeded 1.0 μSv/h in Lab B</div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">2 hours ago</span>
+                                    <span class="alert-location">Lab B</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="action-btn mark-read" title="Mark as read">
+                                    <i class="fas fa-envelope-open"></i>
+                                </button>
+                                <button class="action-btn resolve" title="Resolve alert">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item unread">
+                            <div class="alert-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="alert-details">
+                                <div class="alert-title">Device Battery Low</div>
+                                <div class="alert-description">Radiation monitor #4 battery level is at 15%</div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">5 hours ago</span>
+                                    <span class="alert-location">Storage Room</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="action-btn mark-read" title="Mark as read">
+                                    <i class="fas fa-envelope-open"></i>
+                                </button>
+                                <button class="action-btn resolve" title="Resolve alert">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item">
+                            <div class="alert-icon info">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="alert-details">
+                                <div class="alert-title">Calibration Due</div>
+                                <div class="alert-description">Device #2 requires calibration in 2 days</div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">Yesterday</span>
+                                    <span class="alert-location">Lab A</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="action-btn mark-read" title="Mark as unread">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                                <button class="action-btn resolve" title="Resolve alert">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item resolved">
+                            <div class="alert-icon danger">
+                                <i class="fas fa-radiation"></i>
+                            </div>
+                            <div class="alert-details">
+                                <div class="alert-title">Elevated Radiation Levels</div>
+                                <div class="alert-description">Gamma radiation levels reached 0.8 μSv/h in Storage Room</div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">2 days ago</span>
+                                    <span class="alert-location">Storage Room</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="action-btn mark-read" title="Mark as unread">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                                <button class="action-btn unresolve" title="Reopen alert">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item resolved">
+                            <div class="alert-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="alert-details">
+                                <div class="alert-title">Device Connectivity Issue</div>
+                                <div class="alert-description">Monitor #3 lost connection for 15 minutes</div>
+                                <div class="alert-meta">
+                                    <span class="alert-time">3 days ago</span>
+                                    <span class="alert-location">Lab C</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="action-btn mark-read" title="Mark as unread">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                                <button class="action-btn unresolve" title="Reopen alert">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alert Statistics -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Alert Statistics</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="alertStatsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Alert Types Distribution</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="alertTypesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="alerts.js"></script>
+</body>
+</html>

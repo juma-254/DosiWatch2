@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Settings</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item active"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Settings</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Settings Sections -->
+                <div class="settings-sections">
+                    <div class="settings-section">
+                        <h2 class="section-title">General Settings</h2>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Unit Preferences</h3>
+                                <p>Select your preferred measurement units</p>
+                            </div>
+                            <div class="setting-control">
+                                <select class="form-select">
+                                    <option>μSv/h (Microsieverts per hour)</option>
+                                    <option>mSv/h (Millisieverts per hour)</option>
+                                    <option>mR/h (Milliroentgens per hour)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2 class="section-title">Alert Settings</h2>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Radiation Thresholds</h3>
+                                <p>Set alert levels for different radiation types</p>
+                            </div>
+                            <div class="setting-control">
+                                <button class="btn btn-outline">Configure</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Notification Preferences</h3>
+                                <p>How you receive alerts</p>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        Push Notifications
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        Email Alerts
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        SMS Alerts
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2 class="section-title">Device Management</h2>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Connected Devices</h3>
+                                <p>Manage your radiation monitoring devices</p>
+                            </div>
+                            <div class="setting-control">
+                                <button class="btn btn-outline">Manage Devices</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Calibration Schedule</h3>
+                                <p>Set up device calibration reminders</p>
+                            </div>
+                            <div class="setting-control">
+                                <button class="btn btn-outline">Schedule</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Data Sync Frequency</h3>
+                                <p>How often data is synchronized</p>
+                            </div>
+                            <div class="setting-control">
+                                <select class="form-select">
+                                    <option>Real-time</option>
+                                    <option>Every 5 minutes</option>
+                                    <option>Every 15 minutes</option>
+                                    <option>Every hour</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2 class="section-title">Account Settings</h2>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Personal Information</h3>
+                                <p>Update your profile details</p>
+                            </div>
+                            <div class="setting-control">
+                                <a href="profile.html" class="btn btn-outline">Edit Profile</a>
+                            </div>
+                        </div>
+                        
+                    <!-- In settings.html, change the Change Password button to a link -->
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Change Password</h3>
+                                <p>Update your login credentials</p>
+                             </div>
+                            <div class="setting-control">
+                            <a href="password.html" class="btn btn-outline">Change Password</a>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Data Export</h3>
+                                <p>Download your radiation data</p>
+                            </div>
+                            <div class="setting-control">
+                                <button class="btn btn-outline">Export Data</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button class="btn btn-secondary">Cancel</button>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Radiation Monitoring Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation-data.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Radiation Monitoring Dashboard</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Alert Banner -->
+                <div class="alert-banner">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-title">Elevated Radiation Levels Detected</div>
+                        <div class="alert-text">Gamma radiation levels have exceeded 0.5 μSv/h in your current location.</div>
+                    </div>
+                    <div class="alert-close">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat Cards -->
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon radiation-icon">
+                            <i class="fas fa-radiation"></i>
+                        </div>
+                        <div class="stat-value">0.42 μSv/h</div>
+                        <div class="stat-label">Current Radiation Level</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon dose-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-value">1.24 mSv</div>
+                        <div class="stat-label">Daily Accumulated Dose</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon battery-icon">
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                        <div class="stat-value">78%</div>
+                        <div class="stat-label">Device Battery Level</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon time-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">6h 42m</div>
+                        <div class="stat-label">Monitoring Duration</div>
+                    </div>
+                </div>
+                
+                <!-- Charts and Data Section -->
+                <div class="dashboard-grid">
+                    <!-- Radiation Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Radiation Levels (Last 24 Hours)</div>
+                            <div class="card-action"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="radiationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Dose Accumulation -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Dose Accumulation</div>
+                            <div class="card-action"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="doseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Device Status -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Device Status</div>
+                    </div>
+                    <div class="device-status">
+                        <div class="status-item">
+                            <div class="status-label">Connection</div>
+                            <div class="status-value connected">Connected</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Data Sync</div>
+                            <div class="status-value synced">Up to date</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Calibration</div>
+                            <div class="status-value warning">Due in 3 days</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Readings -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Radiation Readings</div>
+                        <div class="card-action"><i class="fas fa-history"></i></div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Radiation Type</th>
+                                <th>Value (μSv/h)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:45 AM</td>
+                                <td>Lab A</td>
+                                <td>Gamma</td>
+                                <td>0.42</td>
+                                <td><span class="status-badge status-safe">Safe</span></td>
+                            </tr>
+                            <tr>
+                                <td>10:30 AM</td>
+                                <td>Lab B</td>
+                                <td>Beta</td>
+                                <td>0.18</td>
+                                <td><span class="status-badge status-safe">Safe</span></td>
+                            </tr>
+                            <tr>
+                                <td>10:15 AM</td>
+                                <td>Storage Room</td>
+                                <td>Gamma</td>
+                                <td>0.87</td>
+                                <td><span class="status-badge status-warning">Elevated</span></td>
+                            </tr>
+                            <tr>
+                                <td>10:00 AM</td>
+                                <td>Lab A</td>
+                                <td>Gamma</td>
+                                <td>0.38</td>
+                                <td><span class="status-badge status-safe">Safe</span></td>
+                            </tr>
+                            <tr>
+                                <td>09:45 AM</td>
+                                <td>Lab C</td>
+                                <td>Beta</td>
+                                <td>0.22</td>
+                                <td><span class="status-badge status-safe">Safe</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Profile</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">User Profile</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <div class="profile-container">
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+                        <div class="profile-avatar-container">
+                            <div class="profile-avatar">JD</div>
+                            <button class="avatar-edit-btn" id="avatarEditBtn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <h1>John Doe</h1>
+                            <p>Radiation Technician</p>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">0</span>
+                                    <span class="stat-label">Devices</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">142</span>
+                                    <span class="stat-label">Readings Today</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">3.7μSv</span>
+                                    <span class="stat-label">Avg. Exposure</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Content -->
+                    <div class="profile-content">
+                        <!-- Personal Information Section -->
+                        <div class="profile-section">
+                            <h2 class="section-title">Personal Information</h2>
+                            
+                            <form class="profile-form" id="profileForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" value="John" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" value="Doe" disabled>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" value="john.doe@example.com" disabled>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" value="+1 (555) 123-4567" disabled>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="organization">Organization</label>
+                                    <input type="text" id="organization" value="Nuclear Research Institute" disabled>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="department">Department</label>
+                                    <input type="text" id="department" value="Radiation Safety" disabled>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="editBtn">Edit Information</button>
+                                    <button type="submit" class="btn btn-primary" id="saveBtn" style="display: none;">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Account Security Section -->
+                        <div class="profile-section">
+                            <h2 class="section-title">Account Security</h2>
+                            
+                            <div class="security-options">
+                                <div class="security-item">
+                                    <div class="security-info">
+                                        <h3>Two-Factor Authentication</h3>
+                                        <p>Add an extra layer of security to your account</p>
+                                    </div>
+                                    <div class="security-action">
+                                        <label class="toggle-label">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                            Enable 2FA
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Connected Devices Section -->
+                        <div class="profile-section">
+                            <h2 class="section-title">Connected Devices</h2>
+                            
+                            <div class="devices-list">
+                                <!-- Device items removed as requested -->
+                                <p class="no-devices-message">No devices connected yet.</p>
+                            </div>
+                            
+                            <button class="btn btn-outline" style="margin-top: 15px;">
+                                <i class="fas fa-plus"></i> Add New Device
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

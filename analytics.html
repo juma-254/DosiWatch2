@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Analytics</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="analytics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Radiation Analytics</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Time Range Selector -->
+                <div class="time-range-selector">
+                    <div class="time-range-title">Time Range:</div>
+                    <div class="time-range-options">
+                        <button class="time-range-btn active">24 Hours</button>
+                        <button class="time-range-btn">7 Days</button>
+                        <button class="time-range-btn">30 Days</button>
+                        <button class="time-range-btn">Custom</button>
+                    </div>
+                </div>
+                
+                <!-- Analytics Cards -->
+                <div class="analytics-grid">
+                    <!-- Peak Radiation Levels -->
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <div class="card-title">Peak Radiation Levels</div>
+                            <div class="card-action"><i class="fas fa-info-circle"></i></div>
+                        </div>
+                        <div class="analytics-value">0.87 μSv/h</div>
+                        <div class="analytics-subtitle">Occurred at 10:15 AM in Storage Room</div>
+                        <div class="chart-container">
+                            <canvas id="peakRadiationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Dose Comparison -->
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <div class="card-title">Daily Dose Comparison</div>
+                            <div class="card-action"><i class="fas fa-info-circle"></i></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="doseComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Radiation by Location -->
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <div class="card-title">Radiation by Location</div>
+                            <div class="card-action"><i class="fas fa-info-circle"></i></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="locationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Exposure Trends -->
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <div class="card-title">Weekly Exposure Trends</div>
+                            <div class="card-action"><i class="fas fa-info-circle"></i></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="exposureTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistics Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Statistical Summary</div>
+                    </div>
+                    <div class="stats-summary">
+                        <div class="stat-summary-item">
+                            <div class="stat-summary-value">0.42 μSv/h</div>
+                            <div class="stat-summary-label">Average Radiation</div>
+                        </div>
+                        <div class="stat-summary-item">
+                            <div class="stat-summary-value">0.18 μSv/h</div>
+                            <div class="stat-summary-label">Minimum Reading</div>
+                        </div>
+                        <div class="stat-summary-item">
+                            <div class="stat-summary-value">0.87 μSv/h</div>
+                            <div class="stat-summary-label">Maximum Reading</div>
+                        </div>
+                        <div class="stat-summary-item">
+                            <div class="stat-summary-value">0.21</div>
+                            <div class="stat-summary-label">Standard Deviation</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Anomaly Detection -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Anomaly Detection Report</div>
+                        <div class="card-action"><i class="fas fa-download"></i></div>
+                    </div>
+                    <div class="anomaly-report">
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="anomaly-content">
+                                <div class="anomaly-title">Elevated radiation detected in Storage Room</div>
+                                <div class="anomaly-details">0.87 μSv/h at 10:15 AM - 124% above average</div>
+                            </div>
+                            <div class="anomaly-time">Today, 10:15 AM</div>
+                        </div>
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="anomaly-content">
+                                <div class="anomaly-title">Minor fluctuation in Lab B</div>
+                                <div class="anomaly-details">0.31 μSv/h at 9:30 AM - 22% above average</div>
+                            </div>
+                            <div class="anomaly-time">Today, 9:30 AM</div>
+                        </div>
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="anomaly-content">
+                                <div class="anomaly-title">Consistent readings in Lab A</div>
+                                <div class="anomaly-details">30-day variance of only 0.12 μSv/h</div>
+                            </div>
+                            <div class="anomaly-time">Last 30 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>

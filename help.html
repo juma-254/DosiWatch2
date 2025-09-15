@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - Help & Support</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="help.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation-data.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item active"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Help & Support</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- FAQ Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Frequently Asked Questions</div>
+                    </div>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I interpret radiation levels?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Radiation levels are measured in microsieverts per hour (μSv/h). Normal background radiation ranges from 0.1 to 0.3 μSv/h. Levels above 0.5 μSv/h may indicate elevated radiation that should be investigated.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How often should I calibrate my device?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>We recommend calibrating your radiation monitoring device every 6 months for optimal accuracy. The system will notify you when calibration is due.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What do the different status indicators mean?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Status indicators show the safety level of radiation readings:
+                                    <br><span class="status-badge status-safe">Safe</span> - Radiation levels within normal range
+                                    <br><span class="status-badge status-warning">Elevated</span> - Radiation levels above normal but not immediately dangerous
+                                    <br><span class="status-badge status-danger">Dangerous</span> - Radiation levels at potentially harmful levels
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I export my data?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To export your data, navigate to the History or Analytics page and look for the export button (usually represented by a download icon). You can export data in CSV or PDF format for further analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Support -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Contact Support</div>
+                    </div>
+                    <div class="support-content">
+                        <div class="support-methods">
+                            <div class="support-method">
+                                <div class="support-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="support-info">
+                                    <h3>Email Support</h3>
+                                    <p>support@dosiwatch.com</p>
+                                    <p>We typically respond within 24 hours</p>
+                                </div>
+                            </div>
+                            
+                            <div class="support-method">
+                                <div class="support-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="support-info">
+                                    <h3>Phone Support</h3>
+                                    <p>+1 (800) 555-DOSI</p>
+                                    <p>Monday-Friday, 9AM-5PM EST</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="support-form">
+                            <h3>Send us a message</h3>
+                            <form id="supportForm">
+                                <div class="form-group">
+                                    <label for="name">Your Name</label>
+                                    <input type="text" id="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject</label>
+                                    <input type="text" id="subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resources Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Additional Resources</div>
+                    </div>
+                    <div class="resources-grid">
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3>User Manual</h3>
+                            <p>Complete guide to using DosiWatch</p>
+                            <a href="#" class="resource-link">Download PDF</a>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3>Safety Guidelines</h3>
+                            <p>Radiation safety protocols</p>
+                            <a href="#" class="resource-link">Read Guidelines</a>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Training Schedule</h3>
+                            <p>Upcoming training sessions</p>
+                            <a href="#" class="resource-link">View Schedule</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script src="help.js"></script>
+</body>
+</html>

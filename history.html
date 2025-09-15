@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DosiWatch - History</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="radiation-symbol">
+                        <div class="circle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                        <div class="triangle"></div>
+                    </div>
+                </div>
+                <h1>Dosi<span>Watch</span></h1>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="radiation.html" class="menu-item"><i class="fas fa-radiation"></i> Radiation Data</a></li>
+                <li><a href="history.html" class="menu-item active"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="analytics.html" class="menu-item"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="alerts.html" class="menu-item"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="help.html" class="menu-item"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Radiation Technician</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">Radiation History</div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Filter Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Filter History</div>
+                    </div>
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="date-range">Date Range:</label>
+                            <select id="date-range">
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="week" selected>This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="radiation-type">Radiation Type:</label>
+                            <select id="radiation-type">
+                                <option value="all" selected>All Types</option>
+                                <option value="gamma">Gamma</option>
+                                <option value="beta">Beta</option>
+                                <option value="alpha">Alpha</option>
+                                <option value="neutron">Neutron</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="location">Location:</label>
+                            <select id="location">
+                                <option value="all" selected>All Locations</option>
+                                <option value="lab-a">Lab A</option>
+                                <option value="lab-b">Lab B</option>
+                                <option value="lab-c">Lab C</option>
+                                <option value="storage">Storage Room</option>
+                            </select>
+                        </div>
+                        
+                        <button class="filter-btn">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- History Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Radiation Levels Over Time</div>
+                        <div class="card-action"><i class="fas fa-expand"></i></div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- History Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Historical Radiation Readings</div>
+                        <div class="card-actions">
+                            <button class="export-btn">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Location</th>
+                                    <th>Radiation Type</th>
+                                    <th>Value (μSv/h)</th>
+                                    <th>Dose (mSv)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sep 12, 2023 14:30</td>
+                                    <td>Lab A</td>
+                                    <td>Gamma</td>
+                                    <td>0.42</td>
+                                    <td>1.24</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 14:15</td>
+                                    <td>Lab B</td>
+                                    <td>Beta</td>
+                                    <td>0.18</td>
+                                    <td>1.23</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 14:00</td>
+                                    <td>Storage Room</td>
+                                    <td>Gamma</td>
+                                    <td>0.87</td>
+                                    <td>1.22</td>
+                                    <td><span class="status-badge status-warning">Elevated</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 13:45</td>
+                                    <td>Lab A</td>
+                                    <td>Gamma</td>
+                                    <td>0.38</td>
+                                    <td>1.20</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 13:30</td>
+                                    <td>Lab C</td>
+                                    <td>Beta</td>
+                                    <td>0.22</td>
+                                    <td>1.19</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 13:15</td>
+                                    <td>Lab A</td>
+                                    <td>Gamma</td>
+                                    <td>0.41</td>
+                                    <td>1.18</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 13:00</td>
+                                    <td>Lab B</td>
+                                    <td>Beta</td>
+                                    <td>0.19</td>
+                                    <td>1.17</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 12:45</td>
+                                    <td>Storage Room</td>
+                                    <td>Gamma</td>
+                                    <td>0.92</td>
+                                    <td>1.16</td>
+                                    <td><span class="status-badge status-warning">Elevated</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 12:30</td>
+                                    <td>Lab A</td>
+                                    <td>Gamma</td>
+                                    <td>0.37</td>
+                                    <td>1.14</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 12, 2023 12:15</td>
+                                    <td>Lab C</td>
+                                    <td>Beta</td>
+                                    <td>0.24</td>
+                                    <td>1.13</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="pagination-info">Page 1 of 5</span>
+                            <button class="pagination-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>
